@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import click
 from _typeshed import Incomplete
 
+from .agent_guard import AgentGuardedGroup as AgentGuardedGroup
 from ..mesoscope_vr import (
     purge_session as purge_session,
     experiment_logic as experiment_logic,

@@ -9,6 +9,7 @@ import click
 from ataraxis_base_utilities import LogLevel, console
 from sollertia_shared_assets import SessionData, get_data_root
 
+from .agent_guard import AgentGuardedGroup
 from ..mesoscope_vr import (
     purge_session,
     experiment_logic,
@@ -97,7 +98,7 @@ _pass_shared_parameters = click.make_pass_decorator(_SharedSessionParameters)
 """Injects the 'run' group's _SharedSessionParameters as the first argument of each of its subcommands."""
 
 
-@click.group("mesoscope", context_settings=_CONTEXT_SETTINGS)
+@click.group("mesoscope", cls=AgentGuardedGroup, context_settings=_CONTEXT_SETTINGS)
 def mesoscope() -> None:
     """Configures, runs, and manages the Mesoscope-VR data acquisition system.
 

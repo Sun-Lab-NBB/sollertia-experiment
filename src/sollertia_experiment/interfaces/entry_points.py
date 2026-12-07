@@ -18,11 +18,13 @@ os.environ.setdefault("QT_LOGGING_RULES", "default.warning=false")
 import click  # noqa: E402
 from ataraxis_base_utilities import LogLevel, console  # noqa: E402
 
+from .agent_guard import AgentGuardedGroup  # noqa: E402
+
 _CONTEXT_SETTINGS: dict[str, int] = {"max_content_width": 120}
 """Ensures that displayed Click help messages are formatted according to the lab standard."""
 
 
-@click.group("sle", context_settings=_CONTEXT_SETTINGS)
+@click.group("sle", cls=AgentGuardedGroup, context_settings=_CONTEXT_SETTINGS)
 def sle_cli() -> None:
     """Serves as the consolidated entry point for the sollertia-experiment command-line interface.
 

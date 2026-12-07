@@ -3,18 +3,13 @@ host-machine.
 """
 
 import click
-from ataraxis_video_system import (
-    GENICAM_UNAVAILABLE_REASON,
-    CameraInterfaces,
-    check_cti_file,
-    discover_camera_ids,
-    genicam_runtime_available,
-)
+from ataraxis_video_system import CameraInterfaces, check_cti_file, discover_camera_ids
 from ataraxis_base_utilities import LogLevel, console
 from ataraxis_transport_layer_pc import print_available_ports
 from ataraxis_communication_interface import discover_microcontrollers
 
 from ..vr_task import UnityBridgeClient
+from .agent_guard import AgentGuardedGroup
 from ..cross_system import CRCCalculator, discover_zaber_devices
 
 _CONTEXT_SETTINGS: dict[str, int] = {"max_content_width": 120}
@@ -24,7 +19,7 @@ _MICROCONTROLLER_BAUDRATE: int = 115200
 """The baud rate used to communicate with the data acquisition system's microcontrollers during discovery."""
 
 
-@click.group("get", context_settings=_CONTEXT_SETTINGS)
+@click.group("get", cls=AgentGuardedGroup, context_settings=_CONTEXT_SETTINGS)
 def get() -> None:
     """Evaluates the composition of the data acquisition system managed by the host-machine."""
 
@@ -66,15 +61,10 @@ def get_cameras() -> None:
             )
 
     if not harvesters_cameras:
-        # An empty Harvesters listing has four causes, so each branch below names the one that applies, instead of
-        # sending the operator to inspect camera cabling and power in every case. The runtime is evaluated first,
-        # because check_cti_file() also returns None where the runtime is absent. The check_cti_file() branch covers two
-        # of the four causes, an unconfigured .cti path and a configured path that no longer loads.
-        if not genicam_runtime_available():
-            console.echo(
-                message=f"Harvesters camera discovery skipped. {GENICAM_UNAVAILABLE_REASON}", level=LogLevel.WARNING
-            )
-        elif check_cti_file() is None:
+        # An empty Harvesters listing has three causes, and each branch below names the one that applies. The
+        # check_cti_file() branch covers two of them, an unconfigured .cti path and a configured path that no longer
+        # loads.
+        if check_cti_file() is None:
             console.echo(
                 message=(
                     "Harvesters camera discovery skipped. No GenTL Producer interface (.cti) file is configured. Use "
