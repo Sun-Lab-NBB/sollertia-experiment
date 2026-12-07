@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 # Project metadata section. Provides the general ID information about the project.
 [project]
 name = "sollertia-experiment"
-version = "5.0.3"
+version = "5.0.4"
 description = "Provides data acquisition and preprocessing runtimes for Sollertia platform data acquisition systems."
 readme = "README.md"
 license = "Apache-2.0"
@@ -45,14 +45,14 @@ classifiers = [
 dependencies = [
     # Ataraxis Libraries
     "ataraxis-time==7.0.0",
-    "ataraxis-base-utilities==7.0.0",
+    "ataraxis-base-utilities==7.1.0",
     "ataraxis-data-structures==7.2.0",
     "ataraxis-transport-layer-pc==5.1.0",
-    "ataraxis-communication-interface==7.1.1",
-    "ataraxis-video-system==5.1.1",
+    "ataraxis-communication-interface==7.1.2",
+    "ataraxis-video-system==5.2.1",
 
     # Sollertia Libraries
-    "sollertia-shared-assets==10.0.0",
+    "sollertia-shared-assets==10.0.1",
 
     # Hardware Control
     "zaber-motion==10.0.0",
@@ -240,6 +240,7 @@ omit = [
     "*/sollertia_experiment/interfaces/get.py",
     "*/sollertia_experiment/interfaces/mesoscope_vr.py",
     "*/sollertia_experiment/interfaces/entry_points.py",
+    "*/sollertia_experiment/interfaces/agent_guard.py",
     "*/sollertia_experiment/interfaces/get_tools.py",
     "*/sollertia_experiment/interfaces/mesoscope_vr_tools.py",
     "*/sollertia_experiment/interfaces/mcp_server.py",

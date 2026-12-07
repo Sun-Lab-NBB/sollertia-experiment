@@ -1,4 +1,5 @@
 from ..vr_task import UnityBridgeClient as UnityBridgeClient
+from .agent_guard import AgentGuardedGroup as AgentGuardedGroup
 from ..cross_system import (
     CRCCalculator as CRCCalculator,
     discover_zaber_devices as discover_zaber_devices,

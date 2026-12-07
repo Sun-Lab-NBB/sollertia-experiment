@@ -1,5 +1,7 @@
 from typing import Literal
 
+from .agent_guard import AgentGuardedGroup as AgentGuardedGroup
+
 _CONTEXT_SETTINGS: dict[str, int]
 
 def sle_cli() -> None: ...
